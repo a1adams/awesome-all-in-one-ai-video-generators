@@ -234,6 +234,41 @@
         "latestReleaseDate": null,
         "checkedAt": null
       }
+    },
+    {
+      "n": 7,
+      "name": "GenPlenty",
+      "tagline": "generate a still and animate it with a choice of video models",
+      "homepage": "https://genplenty.com/",
+      "docs": "https://github.com/CreativeValue/genplenty-mcp",
+      "pricing": "https://genplenty.com/pricing",
+      "claudeConnection": "Hosted MCP server (Streamable HTTP, OAuth with PKCE)",
+      "restApi": null,
+      "modelSupport": "Image and video models including Seedance and Kling for video",
+      "freeTier": "unverified",
+      "repo": null,
+      "note": "Model search and quotes are free. Submitting a generation can spend credits.",
+      "quickstart": [
+        {
+          "label": "Connect to the hosted server from Claude Code:",
+          "lang": "bash",
+          "code": "claude mcp add --transport http --client-id genplenty-claude genplenty https://genplenty.com/api/mcp\nclaude mcp login genplenty"
+        }
+      ],
+      "capabilities": {
+        "multiModel": true,
+        "nativeAssembly": null,
+        "restApi": null,
+        "batchFanOut": null,
+        "costVisibility": true
+      },
+      "live": {
+        "stars": null,
+        "lastPush": null,
+        "latestRelease": null,
+        "latestReleaseDate": null,
+        "checkedAt": null
+      }
     }
   ]
 }

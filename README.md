@@ -10,6 +10,7 @@ A maintained dataset of **all in one ai video generator** options: what each one
 4. **CapCut** - consumer editor with AI generation on a real timeline
 5. **VEED** - browser editor with avatars, voice cloning and subtitles
 6. **Descript** - text-based editor that cuts video via the transcript
+7. **GenPlenty** - generate a still and animate it with a choice of video models
 
 The tables below are generated from [`data/tools.json`](data/tools.json). Star counts and release tags are fetched live from the GitHub API by [`scripts/update.js`](scripts/update.js), which a weekly GitHub Action runs and commits only when something changed.
 
@@ -30,6 +31,7 @@ Maintained by [a1adams](https://github.com/a1adams). Corrections are welcome, se
   - [CapCut](#4-capcut)
   - [VEED](#5-veed)
   - [Descript](#6-descript)
+  - [GenPlenty](#7-genplenty)
 - [Which one should you pick](#which-one-should-you-pick)
 - [FAQ](#faq)
 - [How this list is maintained](#how-this-list-is-maintained)
@@ -49,6 +51,7 @@ One row per tool, one column per thing people actually check before committing. 
 | **[CapCut](#4-capcut)** | No first-party MCP server documented | No | n/a | CapCut’s own in-editor AI features | n/a | n/a |
 | **[VEED](#5-veed)** | No first-party MCP server documented | Yes | [check](https://www.veed.io/pricing) | VEED’s own AI video, lip-sync and subtitle models | [pricing](https://www.veed.io/pricing) | n/a |
 | **[Descript](#6-descript)** | Descript documents a Claude/MCP integration alongside its CLI and HTTP API | Yes | [check](https://www.descript.com/pricing) | Descript’s own editing, transcription and voice models | [pricing](https://www.descript.com/pricing) | n/a |
+| **[GenPlenty](#7-genplenty)** | Hosted MCP server (Streamable HTTP, OAuth with PKCE) | n/a | [check](https://genplenty.com/pricing) | Image and video models including Seedance and Kling for video | [pricing](https://genplenty.com/pricing) | n/a |
 <!-- DATA-TABLE:END -->
 
 ## Capability scores
@@ -60,6 +63,7 @@ The score counts the documented capabilities a tool has, out of the checks liste
 |------|---|---|---|---|---|-------|
 | **[Wireflow](#1-wireflow)** | ✅ | ✅ | ✅ | ✅ | ✅ | **5/5** |
 | **[Runway](#2-runway)** | ❌ | ✅ | ✅ | ❌ | ❌ | **2/5** |
+| **[GenPlenty](#7-genplenty)** | ✅ | n/a | n/a | n/a | ✅ | **2/5** |
 | **[Canva](#3-canva)** | ❌ | ✅ | ❌ | ❌ | ❌ | **1/5** |
 | **[CapCut](#4-capcut)** | ❌ | ✅ | ❌ | ❌ | ❌ | **1/5** |
 | **[VEED](#5-veed)** | ❌ | ✅ | ❌ | ❌ | ❌ | **1/5** |
@@ -190,6 +194,25 @@ CLI install copied verbatim from Descript’s API docs:
 npm install -g @descript/platform-cli@latest
 descript-api config set api-key
 ```
+
+### 7. GenPlenty
+
+*Generate a still and animate it with a choice of video models*
+
+- **What it is:** Create an image or upload a photo, then describe how the subject or camera should move. You can check the estimated credit cost for the chosen model before rendering.
+- **Limits:** The hosted connector requires an account. With automatic generation disabled, you must confirm each job on the website. The documented MCP tools cover individual generations and output retrieval. Timeline assembly and prompt fan-out are unverified.
+- **Links:**
+  - [Homepage](https://genplenty.com/)
+  - [MCP setup and tool reference](https://github.com/CreativeValue/genplenty-mcp)
+  - [Pricing](https://genplenty.com/pricing)
+
+Connect to the hosted server from Claude Code:
+```bash
+claude mcp add --transport http --client-id genplenty-claude genplenty https://genplenty.com/api/mcp
+claude mcp login genplenty
+```
+
+Ask for a quote for one clip and stop before submission. The quote shows expected credits and the maximum hold.
 
 ## Which one should you pick
 
